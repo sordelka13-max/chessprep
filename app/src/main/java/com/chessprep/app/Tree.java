@@ -34,6 +34,12 @@ final class Tree {
         return root;
     }
 
+    static int depth(Node n) {
+        int d = 0;
+        for (Node k : n.kids) d = Math.max(d, 1 + depth(k));
+        return d;
+    }
+
     static int leaves(Node n) {
         if (n.kids.isEmpty()) return n.move < 0 ? 0 : 1;
         int s = 0;

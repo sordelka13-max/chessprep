@@ -6,14 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class Store {
-    static final String[] BOARD_NAMES = {"Классика", "Зелёная", "Синяя", "Ночь", "Фиолет", "Мята"};
+    static final String[] BOARD_NAMES = {"Классика", "Зелёная", "Синяя", "Ночь", "Фиолет", "Мята", "Янтарь", "Океан", "Сакура", "Уголь"};
     static final int[][] BOARDS = {{0xFFF0D9B5, 0xFFB58863}, {0xFFEEEED2, 0xFF769656}, {0xFFDEE3E6, 0xFF8CA2AD},
-            {0xFF9AA0AA, 0xFF3F4756}, {0xFFE8DDF5, 0xFF8B6BB5}, {0xFFE3F4EC, 0xFF5FB08B}};
-    static final String[] PIECE_NAMES = {"Классика", "Золото", "Неон", "Графит", "Изумруд"};
+            {0xFF9AA0AA, 0xFF3F4756}, {0xFFE8DDF5, 0xFF8B6BB5}, {0xFFE3F4EC, 0xFF5FB08B}, {0xFFF6E3B4, 0xFFC48A3A}, {0xFFDCEBF5, 0xFF3B7BA8}, {0xFFFBE4EC, 0xFFD98BA7}, {0xFFB8BCC4, 0xFF22252C}};
+    static final String[] PIECE_NAMES = {"Классика", "Золото", "Неон", "Графит", "Изумруд", "Рубин", "Лёд", "Моно"};
     // белые: заливка, контур; чёрные: заливка, контур
     static final int[][] PIECES = {{0xFFFFFFFF, 0xFF1A1A1A, 0xFF2A2A2A, 0xFF000000}, {0xFFFFD66B, 0xFF6B4A00, 0xFF3B2A14, 0xFF1A1000},
             {0xFF7DF9FF, 0xFF003B46, 0xFFFF5CAA, 0xFF4A0028}, {0xFFE5E7EB, 0xFF374151, 0xFF4B5563, 0xFF111827},
-            {0xFFE6FFF3, 0xFF0B5D3B, 0xFF0B5D3B, 0xFF032D1C}};
+            {0xFFE6FFF3, 0xFF0B5D3B, 0xFF0B5D3B, 0xFF032D1C}, {0xFFFFD7DC, 0xFF7A0F25, 0xFF8E1230, 0xFF2D0410},
+            {0xFFEAF6FF, 0xFF2E5C85, 0xFF3E7CB1, 0xFF0D2236}, {0xFFFFFFFF, 0xFF000000, 0xFF000000, 0xFFFFFFFF}};
 
     static class Op { String id, name, text; boolean white; }
 

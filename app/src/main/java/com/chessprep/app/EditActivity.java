@@ -20,6 +20,7 @@ public class EditActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Ui.init(this);
         String id = getIntent().getStringExtra("id");
         if (id != null) op = Store.get(this, id);
         if (op != null) white = op.white;
@@ -30,7 +31,7 @@ public class EditActivity extends Activity {
         root.addView(Ui.label(this, "Название", 14, Ui.WHITE, true), Ui.lp(this, 16));
         nameEt = Ui.edit(this, op == null ? "Мой дебют" : op.name, 1);
         root.addView(nameEt, Ui.lp(this, 6));
-        side = Ui.button(this, "", 0xFF3A4C70, Ui.WHITE);
+        side = Ui.button(this, "", Ui.SOFT, Ui.WHITE);
         root.addView(side, Ui.lp(this, 10));
         side.setOnClickListener(v -> { white = !white; upd(); });
         upd();
