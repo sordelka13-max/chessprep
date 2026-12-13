@@ -28,6 +28,7 @@ public class RatingWidget extends AppWidgetProvider {
     static final String ACTION_REFRESH = "com.chessprep.app.REFRESH";
     static final String[] KEYS = {"rapid", "blitz", "bullet"};
     static final String[] NAMES = {"⏱ РАПИД", "⚡ БЛИЦ", "🚀 ПУЛЯ"};
+    static final int[] LABEL = {0xFF7DF9FF, 0xFFFFD66B, 0xFFFF5CAA};
     static final int[] T = {R.id.a_t, R.id.b_t, R.id.c_t}, RT = {R.id.a_r, R.id.b_r, R.id.c_r},
             D = {R.id.a_d, R.id.b_d, R.id.c_d}, G = {R.id.a_g, R.id.b_g, R.id.c_g};
 
@@ -144,8 +145,9 @@ public class RatingWidget extends AppWidgetProvider {
             String k = KEYS[i];
             int r = sp.getInt("rt_" + k, -1), d = sp.getInt("dl_" + k, 0), n = sp.getInt("gm_" + k, 0);
             rv.setTextViewText(T[i], NAMES[i]);
+            rv.setTextColor(T[i], LABEL[i]);
             rv.setTextViewText(RT[i], r < 0 ? "—" : String.valueOf(r));
-            String dt = n == 0 ? "● сегодня без партий" : d > 0 ? "▲ +" + d + " сегодня" : d < 0 ? "▼ " + d + " сегодня" : "● 0 сегодня";
+            String dt = n == 0 ? "● без партий" : d > 0 ? "▲ +" + d + " сегодня" : d < 0 ? "▼ " + d + " сегодня" : "● 0 сегодня";
             rv.setTextViewText(D[i], dt);
             rv.setTextColor(D[i], n == 0 || d == 0 ? 0xFFA0A3AE : d > 0 ? 0xFF32D74B : 0xFFFF6B6B);
             rv.setTextViewText(G[i], games(n));

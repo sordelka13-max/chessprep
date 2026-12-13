@@ -3,6 +3,8 @@ package com.chessprep.app;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
 import java.util.ArrayList;
@@ -36,6 +38,9 @@ public class BoardView extends View {
     @Override
     protected void onDraw(Canvas c) {
         float s = getWidth() / 8f;
+        Path clip = new Path();
+        clip.addRoundRect(new RectF(0, 0, getWidth(), getWidth()), s * 0.28f, s * 0.28f, Path.Direction.CW);
+        c.clipPath(clip);
         for (int sq = 0; sq < 64; sq++) {
             boolean dark = ((sq & 7) + (sq >> 3)) % 2 == 0;
             p.setStyle(Paint.Style.FILL);

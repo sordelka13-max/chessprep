@@ -29,20 +29,25 @@ public class TrainActivity extends Activity {
         LinearLayout page = Ui.page(this);
         page.addView(Ui.label(this, op.name, 20, Ui.WHITE, true));
         status = Ui.label(this, "", 14, Ui.ACCENT, true);
-        page.addView(status, Ui.lp(this, 6));
+        status.setBackground(Ui.shape(this, Ui.CARD, 14, 0x22FFFFFF));
+        status.setPadding(Ui.dp(this, 14), Ui.dp(this, 10), Ui.dp(this, 14), Ui.dp(this, 10));
+        page.addView(status, Ui.lp(this, 10));
         board = new BoardView(this);
         board.theme(Store.p(this).getInt("board", 0), Store.p(this).getInt("piece", 0));
         board.userWhite = op.white;
         board.flipped = !op.white;
         board.ls = this::onMove;
-        page.addView(board, Ui.lp(this, 10));
+        LinearLayout wrap = Ui.card(this);
+        wrap.setPadding(Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8), Ui.dp(this, 8));
+        wrap.addView(board);
+        page.addView(wrap, Ui.lp(this, 12));
         moves = Ui.label(this, "", 13, Ui.DIM, false);
         page.addView(moves, Ui.lp(this, 10));
 
         LinearLayout row = new LinearLayout(this);
-        Button hint = Ui.button(this, "💡 Подсказка", 0xFF3A4C70, Ui.WHITE);
-        Button show = Ui.button(this, "▶ Показать ход", 0xFF3A4C70, Ui.WHITE);
-        Button again = Ui.button(this, "↺ Заново", 0xFF2B2C33, Ui.WHITE);
+        Button hint = Ui.button(this, "💡 Подсказка", 0xFF2F3650, Ui.WHITE);
+        Button show = Ui.button(this, "▶ Показать", 0xFF2F3650, Ui.WHITE);
+        Button again = Ui.button(this, "↺ Заново", Ui.ACCENT, Color.BLACK);
         for (Button x : new Button[]{hint, show, again}) row.addView(x, new LinearLayout.LayoutParams(0, -2, 1));
         page.addView(row, Ui.lp(this, 10));
         hint.setOnClickListener(v -> {
@@ -79,6 +84,7 @@ public class TrainActivity extends Activity {
         board.interactive = !node.kids.isEmpty();
         if (node.kids.isEmpty()) {
             status.setTextColor(0xFF32D74B);
+            if (!sans.isEmpty()) Store.addDone(this, op.id);
             status.setText(sans.isEmpty() ? "В этом дебюте нет ходов" : "✅ Вариант пройден! Нажмите «Заново»");
         } else {
             status.setTextColor(Ui.ACCENT);

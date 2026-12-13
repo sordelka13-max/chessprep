@@ -21,18 +21,25 @@ final class Store {
 
     static synchronized void init(Context c) {
         SharedPreferences sp = p(c);
-        if (sp.getBoolean("init", false)) return;
+        if (sp.getInt("defver", 0) >= 2) return;
+        java.util.Set<String> have = new java.util.HashSet<>();
+        StringBuilder ids = new StringBuilder(sp.getString("ids", ""));
+        for (String id : ids.toString().split(",")) if (!id.isEmpty()) have.add(sp.getString("o" + id + "_name", ""));
+        int n = sp.getInt("next", 1);
         SharedPreferences.Editor e = sp.edit();
-        StringBuilder ids = new StringBuilder();
-        int n = 1;
         for (String[] d : Defaults.OPS) {
+            if (have.contains(d[0])) continue;
             if (ids.length() > 0) ids.append(',');
             ids.append(n);
             e.putString("o" + n + "_name", d[0]).putString("o" + n + "_side", d[1]).putString("o" + n + "_text", d[2]);
             n++;
         }
-        e.putString("ids", ids.toString()).putInt("next", n).putBoolean("init", true).apply();
+        e.putString("ids", ids.toString()).putInt("next", n).putInt("defver", 2).apply();
     }
+
+    static int done(Context c, String id) { return p(c).getInt("o" + id + "_done", 0); }
+
+    static void addDone(Context c, String id) { p(c).edit().putInt("o" + id + "_done", done(c, id) + 1).apply(); }
 
     static Op get(Context c, String id) {
         SharedPreferences sp = p(c);
